@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+/*
+  Virar Organics design tokens.
+  Names are kept from the first version so every page picks up the new look automatically.
+  Palette: deep forest green (brand), turmeric amber (offers only), neutral paper, hairline borders.
+*/
+@theme {
+  --color-ink: #0f1a13;
+  --color-leaf-50: #f3f7f1;
+  --color-leaf-100: #e4ede0;
+  --color-leaf-200: #c9dcc3;
+  --color-leaf-500: #3f9250;
+  --color-leaf-600: #2a7a3f;
+  --color-leaf-700: #1c5e31;
+  --color-leaf-800: #134a26;
+  --color-leaf-900: #0b3a1d;
+  --color-paper: #f5f7f3;
+  --color-turmeric: #d9ef5c;
+  --color-turmeric-soft: #f2f9cd;
+  --color-berry: #c2362f;
+  --color-berry-soft: #fbeceb;
+  --color-muted: #67746b;
+  --color-line: #e6ebe3;
+
+  /* Soft, generous radii. Buttons are pills. */
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+
+  --shadow-lift: 0 18px 40px -22px rgb(11 58 29 / 0.35);
+}
+
+/* The font variable is set on <html> by next/font in layout.tsx. */
+@theme inline {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.03em; font-weight: 500; }
+
+:focus-visible { outline: 2px solid var(--color-leaf-600); outline-offset: 2px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.container-page { margin-inline: auto; width: 100%; max-width: 80rem; padding-inline: 1rem; }
+@media (min-width: 640px) { .container-page { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .container-page { padding-inline: 2rem; } }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+.skeleton {
+  background: linear-gradient(90deg, var(--color-leaf-100) 25%, var(--color-leaf-50) 50%, var(--color-leaf-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 14px;
+}
