@@ -7,11 +7,19 @@ const inr = new Intl.NumberFormat('en-IN', {
 
 export const formatPrice = (n: number) => inr.format(n);
 
+const IST_TIMEZONE = 'Asia/Kolkata';
+
 export const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  new Date(iso).toLocaleDateString('en-IN', {
+    timeZone: IST_TIMEZONE,
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
 
 export const formatDateTime = (iso: string) =>
   new Date(iso).toLocaleString('en-IN', {
+    timeZone: IST_TIMEZONE,
     day: 'numeric',
     month: 'short',
     year: 'numeric',
